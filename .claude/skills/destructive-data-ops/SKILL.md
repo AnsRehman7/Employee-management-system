@@ -1,6 +1,6 @@
 ---
 name: destructive-data-ops
-description: Required procedure before writing code that deletes, purges, suspends, or bulk-updates data in DayMark, given 30 Prisma models with mixed Cascade/Restrict/SetNull relations. Load when implementing delete, remove, purge, suspend, deactivate, reset, or bulk update, or when a delete fails on a foreign key constraint. Triggers on delete, cascade, purge, remove account, suspend, foreign key, onDelete, data loss.
+description: Required procedure before writing code that deletes, purges, suspends, or bulk-updates data in Emplytic, given 30 Prisma models with mixed Cascade/Restrict/SetNull relations. Load when implementing delete, remove, purge, suspend, deactivate, reset, or bulk update, or when a delete fails on a foreign key constraint. Triggers on delete, cascade, purge, remove account, suspend, foreign key, onDelete, data loss.
 ---
 
 # Destructive data operations

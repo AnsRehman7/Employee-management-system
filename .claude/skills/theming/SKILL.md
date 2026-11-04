@@ -1,6 +1,6 @@
 ---
 name: theming
-description: How dark mode, light mode, and colors work in the DayMark frontend (Tailwind v4 CSS variables + data-theme). Load before changing index.css, adding a color or surface, fixing unreadable text or wrong backgrounds in dark mode, touching focus rings or borders, or adding a component that needs to look right in both themes. Triggers on dark mode, light mode, theme, colors, palette, bg-white, focus ring, double border, contrast, Tailwind.
+description: How dark mode, light mode, and colors work in the Emplytic frontend (Tailwind v4 CSS variables + data-theme). Load before changing index.css, adding a color or surface, fixing unreadable text or wrong backgrounds in dark mode, touching focus rings or borders, or adding a component that needs to look right in both themes. Triggers on dark mode, light mode, theme, colors, palette, bg-white, focus ring, double border, contrast, Tailwind.
 ---
 
 # Theming

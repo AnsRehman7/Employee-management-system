@@ -1,6 +1,6 @@
 ---
 name: attendance-rules
-description: Rules for attendance, shifts, check-in/check-out, lateness, and attendance dates in DayMark — including overnight shifts that cross midnight. Load before changing attendanceVerification.service.js, workspace schedule settings, the attendance register or filters, the calendar attendance overlay, or any report that groups by attendance date. Triggers on attendance, shift, check-in, checkout, late, present, absent, office hours, workday, night shift, grace period, business day.
+description: Rules for attendance, shifts, check-in/check-out, lateness, and attendance dates in Emplytic — including overnight shifts that cross midnight. Load before changing attendanceVerification.service.js, workspace schedule settings, the attendance register or filters, the calendar attendance overlay, or any report that groups by attendance date. Triggers on attendance, shift, check-in, checkout, late, present, absent, office hours, workday, night shift, grace period, business day.
 ---
 
 # Attendance rules

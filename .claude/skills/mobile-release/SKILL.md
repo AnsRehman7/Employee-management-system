@@ -1,11 +1,11 @@
 ---
 name: mobile-release
-description: Building, signing, and sharing the DayMark Android APK from AttendenceApp/, and debugging a build that installs but misbehaves at runtime. Load when asked to build an APK, make a release build, share the app with employees, bump the app version, change ProGuard or Gradle config, or fix "Firebase authentication is not configured for this build". Triggers on APK, Android, release build, gradlew, ProGuard, signing, keystore, sideload, react-native-config.
+description: Building, signing, and sharing the Emplytic Android APK from AttendenceApp/, and debugging a build that installs but misbehaves at runtime. Load when asked to build an APK, make a release build, share the app with employees, bump the app version, change ProGuard or Gradle config, or fix "Firebase authentication is not configured for this build". Triggers on APK, Android, release build, gradlew, ProGuard, signing, keystore, sideload, react-native-config.
 ---
 
 # Android release builds
 
-App lives in `AttendenceApp/`. `applicationId` is `com.staffflow.attendance` (predates the DayMark
+App lives in `AttendenceApp/`. `applicationId` is `com.staffflow.attendance` (predates the Emplytic
 rename — changing it is a **new app** to Android, not an upgrade, so existing installs won't update).
 
 ```bash

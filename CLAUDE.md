@@ -1,4 +1,4 @@
-# DayMark
+# Emplytic
 
 Workforce, attendance, and project-delivery platform. Monorepo, three deployable codebases,
 one shared Postgres.

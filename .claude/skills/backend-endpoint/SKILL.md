@@ -1,6 +1,6 @@
 ---
 name: backend-endpoint
-description: How to add or change an API endpoint in the DayMark Express/Prisma backend — routes, controllers, services, zod validators, permissions, and multi-tenant scoping. Load when adding a route, endpoint, or API, when wiring a new service or controller, when adding a permission, or when changing what data an endpoint returns. Triggers on endpoint, route, controller, service, API, permission, zod, validator, Prisma query.
+description: How to add or change an API endpoint in the Emplytic Express/Prisma backend — routes, controllers, services, zod validators, permissions, and multi-tenant scoping. Load when adding a route, endpoint, or API, when wiring a new service or controller, when adding a permission, or when changing what data an endpoint returns. Triggers on endpoint, route, controller, service, API, permission, zod, validator, Prisma query.
 ---
 
 # Adding a backend endpoint

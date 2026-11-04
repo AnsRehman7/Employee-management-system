@@ -102,3 +102,54 @@ it("surfaces a failed request instead of silently doing nothing", async () => {
 
   expect(await screen.findByText(/the assistant is unavailable\./i)).toBeInTheDocument();
 });
+
+it("sends earlier turns with a follow-up so 'it' can be resolved", async () => {
+  assistantInterpret.mockResolvedValueOnce({
+    actions: [],
+    items: [{ detail: "Website Redesign · Unassigned · not started", title: "Fix login page bug" }],
+    planToken: null,
+    reply: "There is 1 open task in Website Redesign.",
+    status: "answered",
+  });
+  ask("what is open in website");
+  expect(await screen.findByText("Fix login page bug")).toBeInTheDocument();
+
+  assistantInterpret.mockResolvedValueOnce(previewResponse);
+  fireEvent.change(screen.getByLabelText(/message the assistant/i), { target: { value: "assign it to Sara" } });
+  fireEvent.click(screen.getByRole("button", { name: /^send$/i }));
+
+  await waitFor(() => expect(assistantInterpret).toHaveBeenCalledTimes(2));
+  const [message, history] = assistantInterpret.mock.calls[1];
+  expect(message).toBe("assign it to Sara");
+  expect(history[0]).toEqual({ role: "user", text: "what is open in website" });
+  // The listed task travels with the assistant turn, which is what "it" refers to.
+  expect(history[1].text).toMatch(/Fix login page bug/);
+});
+
+it("turns an ambiguous name into choices that answer on the person's behalf", async () => {
+  assistantInterpret.mockResolvedValueOnce({
+    actions: [
+      {
+        choices: [
+          { label: "Ahmed Raza · ahmed.raza@x.test", prompt: 'I meant "Ahmed Raza" (for "Ahmed").' },
+          { label: "Ahmed Malik · ahmed.malik@x.test", prompt: 'I meant "Ahmed Malik" (for "Ahmed").' },
+        ],
+        description: "Assign Build the API to Ahmed",
+        executable: false,
+        index: 0,
+        issues: ['"Ahmed" matches several people'],
+        type: "assign_task",
+      },
+    ],
+    planToken: null,
+    reply: "I could not prepare this yet.",
+    status: "blocked",
+  });
+  ask("assign the api task to ahmed");
+
+  assistantInterpret.mockResolvedValueOnce(previewResponse);
+  fireEvent.click(await screen.findByRole("button", { name: /ahmed malik/i }));
+
+  await waitFor(() => expect(assistantInterpret).toHaveBeenCalledTimes(2));
+  expect(assistantInterpret.mock.calls[1][0]).toBe('I meant "Ahmed Malik" (for "Ahmed").');
+});

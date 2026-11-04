@@ -31,6 +31,7 @@ const PRIORITY_STYLES = {
  * applied optimistically and rolled back if the server rejects it, which keeps the
  * board responsive without letting it drift from the source of truth.
  */
+// Keeps the product's former name: renaming the key would reset every saved board layout.
 const COLLAPSED_KEY = "daymark.board-collapsed";
 
 const TaskBoard = ({ canEdit, onStatusChange, tasks }) => {

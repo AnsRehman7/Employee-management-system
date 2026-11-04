@@ -74,8 +74,8 @@ const BrowserNotificationSettings = () => {
       await showBrowserNotification({
         actionUrl: "/settings#notifications",
         id: `staffflow-test-${Date.now()}`,
-        message: "Native DayMark alerts are working on this device.",
-        title: "DayMark notification test",
+        message: "Native Emplytic alerts are working on this device.",
+        title: "Emplytic notification test",
       });
       setMessage("Test notification sent.");
     } catch {

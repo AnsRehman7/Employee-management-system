@@ -1,6 +1,6 @@
 ---
 name: assistant
-description: How the DayMark workspace assistant (AI chatbot) works — the interpret/execute split, signed plans, entity resolution, and the action allowlist. Load before adding a new assistant action type, changing the prompt, debugging a wrong or refused assistant response, or changing which model is used. Triggers on assistant, chatbot, chat, LLM, Groq, prompt, action plan, natural language, intent, tool calling.
+description: How the Emplytic workspace assistant (AI chatbot) works — the interpret/execute split, signed plans, entity resolution, and the action allowlist. Load before adding a new assistant action type, changing the prompt, debugging a wrong or refused assistant response, or changing which model is used. Triggers on assistant, chatbot, chat, LLM, Groq, prompt, action plan, natural language, intent, tool calling.
 ---
 
 # Workspace assistant
@@ -13,8 +13,26 @@ frontend/src/components/ChatAssistant.jsx   panel, preview, Apply / Discard
 backend/src/routes/assistant.routes.js      POST /interpret · POST /execute
 backend/src/services/assistant.service.js   prompt, coercion, plan signing  (no DB)
 backend/src/services/assistantResolver.service.js   name -> row matching   (pure)
+backend/src/services/assistantReport.service.js     read-only answers (task_report queries)
 backend/src/services/assistantRunner.service.js     resolve, gate, execute
 ```
+
+## What the model sees
+
+`loadContext` builds a snapshot scoped exactly like the list endpoints: an employee without
+`tasks.view_all` gets only their own tasks, and every count in the prompt covers only those.
+The prompt carries projects with per-status task counts, team members with workload, up to
+150 tasks, a literal 28-day calendar (models miscount weekdays), and the last 10 turns of
+conversation sent by the panel so "assign it to Sara" resolves. Workspace text is flattened
+by `cell()` so a task title cannot start a new prompt section.
+
+## Questions are counted by the database, not the model
+
+Any count or task list is emitted as a `task_report` query (filters + optional `groupBy`
+person/project). `assistantReport.service.js` resolves its names, ANDs the caller's scope
+with the filters (never merges — "unassigned" must not overwrite an own-tasks-only scope),
+and words the answer from `groupBy` counts. Do not let the model write numbers into `reply`
+for these; it miscounts. Simple lookups (a due date, an owner) are answered from the snapshot.
 
 ## The rules that make it safe
 
@@ -26,8 +44,18 @@ them onto real rows. Given the chance the model invents plausible ids that point
 records belonging to someone else.
 
 **Ambiguity is a question, not a guess.** Two people called Ahmed produce `status:
-"ambiguous"` and the user picks. Never silently take the first match — that assigns real
-work to the wrong person.
+"ambiguous"` and the user picks from tap-to-answer choices. Never silently take the first
+match — that assigns real work to the wrong person.
+
+The model is told to map typos onto listed names, and it will also "helpfully" turn
+"ahmed" into one particular Ahmed. So each action carries `typed` — the user's literal words
+— and `resolveInto` re-resolves those: if they fit several records, the model's pick is
+overruled by a question unless the person has typed that full name in the conversation. A
+project the model filled in on its own does not narrow the task search. Both are tested.
+
+Matching (`scoreCandidate`) is tiered: exact > prefix > whole word > all words > word-by-word
+fuzzy, so one typo in a long title ("fix logn bug") still lands. Fuzzy near-ties within 3
+points are ambiguous; open tasks win an exact tie against completed ones.
 
 **The action allowlist is the security boundary, not the prompt.** `ACTION_TYPES` holds
 five entries — create project/task, assign, and update task/project. Deleting and archiving
@@ -53,6 +81,8 @@ development fallback `otp.service.js` uses.
 4. Add a branch in `execute` that calls the **existing** service. Never write Prisma
    queries here; the whole design depends on reusing services that already scope by tenant.
 5. Add a line to `describeAction` so the preview reads as a sentence.
+   Spoken values ("done", "urgent", "on hold") map through the `*_WORDS` tables in
+   `assistant.service.js` as whole phrases — extend those rather than the prompt.
 6. Add the action shape to the prompt in `buildPrompt`.
 7. Test coercion and rejection in `backend/test/assistant.test.js`.
 

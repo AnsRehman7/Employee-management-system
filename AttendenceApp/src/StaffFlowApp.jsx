@@ -117,7 +117,7 @@ const requestLocationPermission = async () => {
       buttonNegative: 'Not now',
       buttonPositive: 'Allow',
       message:
-        'DayMark checks your current location only when you use mobile attendance.',
+        'Emplytic checks your current location only when you use mobile attendance.',
       title: 'Allow office location check',
     },
   );
@@ -429,7 +429,7 @@ const StaffFlowApp = () => {
 
   const handleRequestCode = useCallback(async () => {
     if (!email.trim()) {
-      showNotice('Enter your DayMark email.', 'error');
+      showNotice('Enter your Emplytic email.', 'error');
       return;
     }
     if (configurationIssue) {
@@ -474,7 +474,7 @@ const StaffFlowApp = () => {
       setSignInCode('');
       setSignInStep('email');
       await loadWorkspace({ sourceSession: nextSession });
-      showNotice('Welcome back to DayMark.', 'success');
+      showNotice('Welcome back to Emplytic.', 'success');
     } catch (error) {
       setSignInCode('');
       showNotice(getErrorMessage(error), 'error');
@@ -490,7 +490,7 @@ const StaffFlowApp = () => {
         const url = `${environment.webBaseUrl}${path}`;
         const supported = await Linking.canOpenURL(url);
         if (!supported) {
-          throw new Error('The DayMark web link is unavailable.');
+          throw new Error('The Emplytic web link is unavailable.');
         }
         await Linking.openURL(url);
       } catch (error) {
@@ -518,7 +518,7 @@ const StaffFlowApp = () => {
       ) {
         await openLocationSettings();
         throw new Error(
-          'Turn on Location, return to DayMark, then check in again.',
+          'Turn on Location, return to Emplytic, then check in again.',
         );
       }
       if (error?.code === 3 || /timed? ?out/i.test(error?.message || '')) {
@@ -755,7 +755,7 @@ const StaffFlowApp = () => {
 
   const requestSignOut = useCallback(() => {
     Alert.alert(
-      'Sign out of DayMark?',
+      'Sign out of Emplytic?',
       'You will need your company credentials to sign in again.',
       [
         { style: 'cancel', text: 'Cancel' },
@@ -876,7 +876,7 @@ const StaffFlowApp = () => {
       <SafeAreaProvider>
         <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={colors.canvas} />
         <SafeAreaView edges={['top', 'bottom']} style={styles.safeArea}>
-          <LoadingState label="Opening DayMark" />
+          <LoadingState label="Opening Emplytic" />
         </SafeAreaView>
       </SafeAreaProvider>
     );

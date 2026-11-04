@@ -2,7 +2,7 @@
 
 | File | What it is |
 | --- | --- |
-| `DayMark-FYP-Presentation.pptx` | The deck. 12 slides, 16:9, speaker notes on every slide. |
+| `Emplytic-FYP-Presentation.pptx` | The deck. 12 slides, 16:9, speaker notes on every slide. |
 | `build_deck.py` | Regenerates the deck. Edit the text here and re-run rather than hand-editing the file. |
 | `FUTURE-ML-MODEL.md` | Background notes on the model direction (superseded by the delivered model). |
 

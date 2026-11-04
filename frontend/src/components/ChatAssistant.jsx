@@ -21,11 +21,53 @@ import { api, formatApiError } from "../context/api";
 /** Matches max-h-28 (7rem). Beyond this the composer scrolls instead of growing. */
 const COMPOSER_MAX_HEIGHT = 112;
 
+/** How many earlier turns go back with each message, so follow-ups like "assign it" resolve. */
+const HISTORY_TURNS = 10;
+
 const SUGGESTIONS = [
-  "Create a project called Attendance Revamp due 30 September",
+  "How many tasks are completed in each project?",
+  "What is overdue this week?",
   "Add 3 QA tasks to Attendance Revamp due next Friday",
   "Assign the API task to Sara",
 ];
+
+/**
+ * Flattens the transcript into the text the model sees as conversation history. An
+ * assistant turn includes the preview lines and results, because "yes, but make it
+ * Friday" only makes sense if the model can see what it proposed.
+ */
+const toHistory = (messages) =>
+  messages.slice(-HISTORY_TURNS).map((message) => {
+    if (message.role === "user") return { role: "user", text: message.text };
+    const lines = [message.text];
+    for (const action of message.actions || []) {
+      lines.push("- " + action.description + (action.issues?.length ? " (" + action.issues.join("; ") + ")" : ""));
+    }
+    for (const item of message.items || []) lines.push("- " + item.title + " (" + item.detail + ")");
+    for (const result of message.results || []) {
+      lines.push("- " + result.label + (result.reason ? " (failed: " + result.reason + ")" : ""));
+    }
+    if (message.status === "discarded") lines.push("(The user discarded this preview.)");
+    if (message.status === "applied") lines.push("(The user applied these changes.)");
+    return { role: "assistant", text: lines.filter(Boolean).join("\n").slice(0, 4000) };
+  });
+
+const ChoiceButtons = ({ choices, disabled, onPick }) =>
+  choices?.length > 0 && (
+    <div className="flex flex-wrap gap-1.5">
+      {choices.map((choice) => (
+        <button
+          className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 disabled:opacity-60"
+          disabled={disabled}
+          key={choice.prompt}
+          onClick={() => onPick(choice.prompt)}
+          type="button"
+        >
+          {choice.label}
+        </button>
+      ))}
+    </div>
+  );
 
 const ActionRow = ({ action }) => (
   <li
@@ -117,15 +159,21 @@ const ChatAssistant = () => {
       if (!message || busy) return;
 
       setDraft("");
+      const history = toHistory(messages);
       setMessages((current) => [...current, { role: "user", text: message }]);
       setBusy(true);
 
       try {
-        const result = await api.assistantInterpret(message);
+        const result = await api.assistantInterpret(message, history);
         setMessages((current) => [
           ...current,
           {
             actions: result.actions || [],
+            choices: [
+              ...(result.choices || []),
+              ...(result.actions || []).flatMap((action) => action.choices || []),
+            ],
+            items: result.items || [],
             planToken: result.planToken,
             role: "assistant",
             status: result.status,
@@ -141,7 +189,7 @@ const ChatAssistant = () => {
         setBusy(false);
       }
     },
-    [busy],
+    [busy, messages],
   );
 
   /** Applies a previewed plan, then marks that message as spent so it cannot be re-run. */
@@ -204,7 +252,7 @@ const ChatAssistant = () => {
           <div className="min-w-0">
             <p className="text-sm font-bold text-slate-950">Assistant</p>
             <p className="truncate text-xs font-medium text-slate-500">
-              Describe a change and review it before it happens
+              Ask about your work, or describe a change to review
             </p>
           </div>
           <button
@@ -255,7 +303,7 @@ const ChatAssistant = () => {
             return (
               <div className="space-y-2" key={key}>
                 <p
-                  className={`w-fit max-w-[92%] rounded-2xl rounded-bl-sm px-3.5 py-2 text-sm font-medium ${
+                  className={`w-fit max-w-[92%] whitespace-pre-line rounded-2xl rounded-bl-sm px-3.5 py-2 text-sm font-medium ${
                     message.status === "error"
                       ? "bg-rose-50 text-rose-800"
                       : "bg-slate-100 text-slate-800"
@@ -263,6 +311,17 @@ const ChatAssistant = () => {
                 >
                   {message.text}
                 </p>
+
+                {message.items?.length > 0 && (
+                  <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-slate-50 text-sm">
+                    {message.items.map((item, position) => (
+                      <li className="px-3 py-2" key={`${position}-${item.title}`}>
+                        <p className="font-semibold text-slate-800">{item.title}</p>
+                        <p className="mt-0.5 text-xs font-medium text-slate-500">{item.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 {message.actions?.length > 0 && (
                   <ul className="space-y-1.5">
@@ -278,6 +337,10 @@ const ChatAssistant = () => {
                       <ResultRow key={result.label} result={result} />
                     ))}
                   </ul>
+                )}
+
+                {index === messages.length - 1 && (
+                  <ChoiceButtons choices={message.choices} disabled={busy} onPick={send} />
                 )}
 
                 {message.planToken && (
@@ -328,7 +391,7 @@ const ChatAssistant = () => {
                 send(draft);
               }
             }}
-            placeholder="Create a project, add tasks, assign work…"
+            placeholder="Ask a question, add tasks, assign work…"
             ref={inputRef}
             rows={1}
             value={draft}

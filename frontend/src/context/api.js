@@ -55,7 +55,7 @@ const fetchRequest = async (path, options, forceRefresh = false) => {
       throw new Error("The server took too long to respond. Please try again.");
     }
 
-    throw new Error(`Unable to reach the DayMark API at ${API_BASE_URL}.`);
+    throw new Error(`Unable to reach the Emplytic API at ${API_BASE_URL}.`);
   } finally {
     window.clearTimeout(timeout);
   }
@@ -93,7 +93,8 @@ export const api = {
   approveProjectPlan: (projectId, planId, payload) =>
     request(`/projects/${projectId}/plans/${planId}/approve`, { body: payload, method: "POST" }),
   assistantExecute: (planToken) => request("/assistant/execute", { body: { planToken }, method: "POST" }),
-  assistantInterpret: (message) => request("/assistant/interpret", { body: { message }, method: "POST" }),
+  assistantInterpret: (message, history = []) =>
+    request("/assistant/interpret", { body: { history, message }, method: "POST" }),
   createAttendanceChallenge: () => request("/attendance/challenge", { method: "POST" }),
   createAttendanceCorrection: (payload) => request("/attendance/corrections", { body: payload, method: "POST" }),
   createAttendanceScan: (payload) => request("/attendance/scans", { body: payload, method: "POST" }),

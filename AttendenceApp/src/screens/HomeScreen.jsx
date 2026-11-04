@@ -78,7 +78,7 @@ const HomeScreen = ({
       <View style={styles.header}>
         <View style={styles.headerCopy}>
           <Text numberOfLines={1} style={styles.workspace}>
-            {user?.organization?.name || 'DayMark'}
+            {user?.organization?.name || 'Emplytic'}
           </Text>
           <Text numberOfLines={1} style={styles.greeting}>
             Hello, {String(user?.name || 'there').split(' ')[0]}

@@ -1,5 +1,5 @@
 ================================================================================
-              DAYMARK - FYP DEFENCE GUIDE (ROMAN URDU)
+              EMPLYTIC - FYP DEFENCE GUIDE (ROMAN URDU)
         Non-technical banday ke liye - bilkul asaan alfaaz mein
 ================================================================================
 
@@ -14,7 +14,7 @@ PARHNE KA TAREEQA:
 SECTION 1 : PROJECT EK LINE MEIN
 ================================================================================
 
-"DayMark ek Workforce aur Project Management System hai, jisme humne apna khud
+"Emplytic ek Workforce aur Project Management System hai, jisme humne apna khud
 ka Machine Learning model train kar ke lagaya hai jo har task ki mehnat (effort)
 uske likhe hue description se predict karta hai."
 

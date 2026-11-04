@@ -47,7 +47,7 @@ export const formatHours = value => {
 };
 
 export const initialsFor = value =>
-  String(value || 'DayMark')
+  String(value || 'Emplytic')
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)

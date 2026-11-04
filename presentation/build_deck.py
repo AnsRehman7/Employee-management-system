@@ -1,4 +1,4 @@
-"""Generates the DayMark FYP presentation deck (academic structure).
+"""Generates the Emplytic FYP presentation deck (academic structure).
 
 Every text helper styles EVERY paragraph and run. python-pptx turns each newline into a
 new paragraph, and an unstyled paragraph silently falls back to 18pt black - invisible on
@@ -99,7 +99,7 @@ def base(title, kicker):
 
 def foot(s, n):
     rect(s, M, Inches(7.02), CW, Pt(0.75), LINE, shape=MSO_SHAPE.RECTANGLE)
-    txt(s, M, Inches(7.12), Inches(7), Inches(0.24), "DayMark  ·  Final Year Project", 9, FAINT)
+    txt(s, M, Inches(7.12), Inches(7), Inches(0.24), "Emplytic  ·  Final Year Project", 9, FAINT)
     txt(s, W - M - Inches(0.5), Inches(7.12), Inches(0.5), Inches(0.24), str(n), 9, MUTED, True,
         align=PP_ALIGN.RIGHT)
 
@@ -144,7 +144,7 @@ rect(s, Inches(8.6), 0, Inches(4.733), H, SLATE, shape=MSO_SHAPE.RECTANGLE)
 
 txt(s, Inches(1.0), Inches(1.25), Inches(7), Inches(0.3),
     "FINAL YEAR PROJECT   ·   BS COMPUTER SCIENCE", 11.5, ACCENT, True)
-txt(s, Inches(1.0), Inches(1.70), Inches(7.2), Inches(0.9), "DayMark", 50, WHITE, True)
+txt(s, Inches(1.0), Inches(1.70), Inches(7.2), Inches(0.9), "Emplytic", 50, WHITE, True)
 rich(s, Inches(1.0), Inches(2.72), Inches(7.0), Inches(1.0), [
     ("A Workforce and Project-Delivery Platform with", 16, RGBColor(0xC9, 0xD6, 0xE4)),
     ("Machine-Learning-Based Task Effort Estimation", 16, RGBColor(0xC9, 0xD6, 0xE4)),
@@ -173,7 +173,7 @@ for i, (n, t) in enumerate(agenda):
 # ================================================= 2 · INTRODUCTION ======
 s = base("Project introduction", "1.2  Introduction")
 txt(s, M, Inches(1.22), CW, Inches(0.5),
-    "DayMark is a workforce, attendance and project-delivery platform for organisations that run shift-based "
+    "Emplytic is a workforce, attendance and project-delivery platform for organisations that run shift-based "
     "operations. It unifies verified attendance, project planning and delivery tracking in one multi-tenant system, "
     "and adds a machine-learning model that estimates the effort of each task from its written description.", 13, BODY)
 
@@ -464,7 +464,7 @@ for i, (a, b) in enumerate([
 rect(s, M, Inches(5.22), CW, Inches(1.5), INK)
 txt(s, M + Inches(0.3), Inches(5.38), Inches(10), Inches(0.24), "CONCLUSION", 9.5, ACCENT, True)
 txt(s, M + Inches(0.3), Inches(5.66), CW - Inches(0.6), Inches(0.9),
-    "DayMark delivers a complete, deployed workforce and project-delivery platform across three applications, "
+    "Emplytic delivers a complete, deployed workforce and project-delivery platform across three applications, "
     "including a correct treatment of overnight-shift attendance that conventional calendar-day logic gets wrong. "
     "Its machine-learning component was trained by us on a published benchmark corpus, evaluated against a "
     "statistical baseline and cross-validated, and — unlike the prior work surveyed here — it runs in production, "
@@ -525,7 +525,7 @@ txt(s, Inches(4.9), Inches(6.48), Inches(7), Inches(0.3), "Questions welcome", 1
 
 # ------------------------------------------------------------- notes -----
 NOTES = [
- "Introduce yourself and the project in one line: DayMark is a workforce and project-delivery platform whose machine-learning component estimates task effort from text. Point at the contents list and say the demo is at the end.",
+ "Introduce yourself and the project in one line: Emplytic is a workforce and project-delivery platform whose machine-learning component estimates task effort from text. Point at the contents list and say the demo is at the end.",
  "Keep this brief. The four cards are the scope; the two amber ones are the AI contribution. The numbers at the bottom establish that this is a substantial, working system rather than a prototype.",
  "Problems 1 and 4 are the research problems - they lead into the literature review. Problems 2 and 3 are the engineering problems specific to our deployment. The overnight-shift issue is worth pausing on: our own workspace runs 11 PM to 6 AM and that is what exposed it.",
  "Name the base paper clearly and say what we take from it: the dataset and the task formulation. Be explicit that we deliberately did not copy their model, and that the reason comes on the next slide. If asked why not deep learning, the answer is slide 5.",
@@ -541,6 +541,6 @@ NOTES = [
 for slide, note in zip(prs.slides, NOTES):
     slide.notes_slide.notes_text_frame.text = note
 
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DayMark-FYP-Presentation.pptx")
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Emplytic-FYP-Presentation.pptx")
 prs.save(out)
 print("Saved:", out, "| slides:", len(prs.slides._sldIdLst))

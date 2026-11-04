@@ -1,6 +1,6 @@
 ---
 name: deploy-preflight
-description: Environment variables and platform constraints for deploying DayMark — backend to Vercel serverless, frontend to Netlify, Neon Postgres, Upstash Redis. Load before deploying, when adding or renaming an env var, when adding config a service needs at startup, when a deploy crashes with FUNCTION_INVOCATION_FAILED, or when something works locally but not in production. Triggers on deploy, Vercel, Netlify, env var, environment, production, serverless, CSP, cold start, 500 error.
+description: Environment variables and platform constraints for deploying Emplytic — backend to Vercel serverless, frontend to Netlify, Neon Postgres, Upstash Redis. Load before deploying, when adding or renaming an env var, when adding config a service needs at startup, when a deploy crashes with FUNCTION_INVOCATION_FAILED, or when something works locally but not in production. Triggers on deploy, Vercel, Netlify, env var, environment, production, serverless, CSP, cold start, 500 error.
 ---
 
 # Deploy preflight
