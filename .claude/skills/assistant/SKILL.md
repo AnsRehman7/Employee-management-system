@@ -28,11 +28,20 @@ by `cell()` so a task title cannot start a new prompt section.
 
 ## Questions are counted by the database, not the model
 
-Any count or task list is emitted as a `task_report` query (filters + optional `groupBy`
-person/project). `assistantReport.service.js` resolves its names, ANDs the caller's scope
-with the filters (never merges — "unassigned" must not overwrite an own-tasks-only scope),
-and words the answer from `groupBy` counts. Do not let the model write numbers into `reply`
-for these; it miscounts. Simple lookups (a due date, an owner) are answered from the snapshot.
+Any count, total, list, "who"/"which", or breakdown is emitted as a `data_query`: an entity
+from `QUERY_ENTITIES` (tasks, projects, members, meetings, time_logs, attendance), allowlisted
+filters, optional `groupBy`, optional `list`. `assistantReport.service.js` compiles it into a
+Prisma query and words the answer. **The model never writes SQL or Prisma** — raw model SQL on
+a shared multi-tenant database is one prompt injection away from a cross-tenant read.
+
+Each entity's builder ANDs the caller's scope with the filters (never merges), mirroring the
+matching page: own tasks/time without `tasks.view_all`, own projects without
+`projects.view_all`, own meetings without `meetings.manage`, team directory only with the
+`/users/employees` permissions. Time logs have no `organizationId` — tenancy comes through
+`task`. Attendance goes through `getAttendanceSummary`, so business-day rules come for free;
+never group scans by date in the assistant. Adding an entity: extend `QUERY_ENTITIES` and the
+status words in `assistant.service.js`, add a pure `build*Where` plus runner here, document its
+filters in `buildPrompt`, and test the scope in `backend/test/assistant.test.js`.
 
 ## The rules that make it safe
 

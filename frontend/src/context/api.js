@@ -86,7 +86,13 @@ export const formatApiError = (error) => {
     if (firstMessage) return firstMessage;
   }
 
-  return error?.message || "Something went wrong. Please try again.";
+  const message = error?.message || "Something went wrong. Please try again.";
+  // A server-side failure is only diagnosable from the logs, so give the person the
+  // reference that finds this exact request there.
+  if (error?.status >= 500 && error?.requestId) {
+    return `${message} (Reference: ${String(error.requestId).slice(0, 8)})`;
+  }
+  return message;
 };
 
 export const api = {

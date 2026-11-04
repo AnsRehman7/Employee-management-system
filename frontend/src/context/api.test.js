@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { api, setAuthTokenProvider } from "./api";
+import { api, formatApiError, setAuthTokenProvider } from "./api";
 
 const response = ({ body = {}, headers = {}, status = 200 }) => ({
   headers: { get: (name) => headers[name.toLowerCase()] || null },
@@ -46,5 +46,19 @@ describe("API client", () => {
       requestId: "request-123",
       status: 400,
     });
+  });
+
+  it("adds a log reference to server errors, but not to the person's own mistakes", () => {
+    const serverError = Object.assign(new Error("Internal server error."), {
+      requestId: "6c325b2a-c904-4b2c-bce2-1196ce5e07b5",
+      status: 500,
+    });
+    expect(formatApiError(serverError)).toBe("Internal server error. (Reference: 6c325b2a)");
+
+    const conflict = Object.assign(new Error("A record with this email already exists."), {
+      requestId: "abc",
+      status: 409,
+    });
+    expect(formatApiError(conflict)).toBe("A record with this email already exists.");
   });
 });
