@@ -3,6 +3,7 @@ import {
   FiActivity,
   FiArrowRight,
   FiBarChart2,
+  FiCalendar,
   FiCheckCircle,
   FiClock,
   FiCpu,
@@ -15,7 +16,6 @@ import {
 import { useNavigate } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import {
-  AttendanceMock,
   BoardMock,
   DashboardMock,
   InsightStrip,
@@ -25,7 +25,7 @@ import {
 
 const PROBLEMS = [
   {
-    body: "Delivery status lives in one tool, attendance in another, and headcount in a spreadsheet. Nobody sees the whole picture.",
+    body: "Delivery status lives in one tool, meetings in another, and headcount in a spreadsheet. Nobody sees the whole picture.",
     title: "The answer is in four places",
   },
   {
@@ -40,7 +40,7 @@ const PROBLEMS = [
 
 const CAPABILITIES = [
   {
-    body: "Delivery health, workload, and attendance on one screen, scoped to what each role is allowed to see.",
+    body: "Delivery health, workload, and project risk on one screen, scoped to what each role is allowed to see.",
     icon: FiBarChart2,
     title: "Executive dashboard",
   },
@@ -50,9 +50,9 @@ const CAPABILITIES = [
     title: "Tasks and projects",
   },
   {
-    body: "Verified device check-in inside an office geofence, with an auditable correction flow for exceptions.",
-    icon: FiClock,
-    title: "Attendance that holds up",
+    body: "Meetings laid over your working calendar, with holidays, non-working days, and RSVPs in one view.",
+    icon: FiCalendar,
+    title: "A shared calendar",
   },
   {
     body: "Six built-in roles plus any role you define, where a role can never grant more access than its author has.",
@@ -91,19 +91,12 @@ const SHOWCASE = [
     title: "List when you are scanning, board when you are planning",
     visual: <BoardMock />,
   },
-  {
-    body: "Attendance is recorded by a verified device scan inside your office geofence. Corrections go through review, so the register stays defensible.",
-    eyebrow: "Time you can trust",
-    points: ["Geofenced, single-use verified scans", "Late, short-day, and absence flags", "Reviewed corrections instead of silent edits"],
-    title: "An attendance record that survives an audit",
-    visual: <AttendanceMock />,
-  },
 ];
 
 const STEPS = [
-  { body: "Create the workspace, set your calendar and offices, and invite your team.", title: "Set up in minutes" },
+  { body: "Create the workspace, set your working calendar, and invite your team.", title: "Set up in minutes" },
   { body: "Give each person a built-in or custom role. Access follows policy, not trust.", title: "Assign real roles" },
-  { body: "Run delivery and attendance together, and see problems while they are still fixable.", title: "Operate with one view" },
+  { body: "Run delivery and workload together, and see problems while they are still fixable.", title: "Operate with one view" },
 ];
 
 const LandingPage = () => {
@@ -162,10 +155,10 @@ const LandingPage = () => {
             AI-powered project and workforce management
           </p>
           <h1 className="mt-5 max-w-xl text-4xl font-bold leading-[1.1] tracking-tight text-slate-950 sm:text-5xl">
-            Run projects, people, and attendance from one workspace.
+            Run projects, people, and delivery from one workspace.
           </h1>
           <p className="mt-4 max-w-lg text-base leading-7 text-slate-600">
-            Emplytic puts delivery health, team workload, and verified attendance on a single operating
+            Emplytic puts delivery health, team workload, and project risk on a single operating
             dashboard, scoped to what each role should see.
           </p>
 
@@ -206,7 +199,7 @@ const LandingPage = () => {
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-8 lg:grid-cols-4">
           {[
             ["4 tools", "replaced by one workspace"],
-            ["92%", "attendance visibility"],
+            ["6 roles", "built in, plus any you define"],
             ["Minutes", "to staff a new project"],
             ["Every change", "written to the audit log"],
           ].map(([value, label]) => (

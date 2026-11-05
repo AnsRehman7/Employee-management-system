@@ -11,7 +11,6 @@ import {
   FiRefreshCw,
   FiTarget,
   FiTrendingUp,
-  FiUsers,
 } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import Alert from "../../Alert";
@@ -257,7 +256,7 @@ const ReportsPage = () => {
   );
 
   return (
-    <AppShell title="Reports" subtitle="Organization delivery, capacity, attendance, and operational risk in one view.">
+    <AppShell title="Reports" subtitle="Organization delivery, capacity, and operational risk in one view.">
       <div className="space-y-6">
         <div className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="inline-flex w-fit rounded-lg border border-slate-200 bg-white p-1">
@@ -274,11 +273,10 @@ const ReportsPage = () => {
           <Panel className="py-24 text-center"><CardSkeleton label="Loading reports" lines={4} /></Panel>
         ) : report ? (
           <>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-4 md:grid-cols-3">
               <Metric helper={`${report.summary.completedTasks} completed overall`} icon={<FiCheckCircle className="h-5 w-5" />} label="Task completion" tone="bg-emerald-100 text-emerald-700" value={`${report.summary.completionRate}%`} />
               <Metric helper={`${report.summary.projectsAtRisk} projects need attention`} icon={<FiBriefcase className="h-5 w-5" />} label="Active projects" tone="bg-emerald-100 text-emerald-800" value={report.summary.activeProjects} />
               <Metric helper={`${report.summary.overdueTasks} overdue tasks`} icon={<FiClock className="h-5 w-5" />} label="Open workload" tone="bg-rose-100 text-rose-700" value={report.summary.activeTasks} />
-              <Metric helper={`${report.summary.activeMembers} active members`} icon={<FiUsers className="h-5 w-5" />} label="Attendance today" tone="bg-teal-100 text-teal-800" value={`${report.summary.attendanceToday}%`} />
             </div>
 
             <Panel className="overflow-hidden">

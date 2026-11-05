@@ -9,7 +9,6 @@ import {
   FiClock,
   FiRefreshCw,
   FiTrendingUp,
-  FiUsers,
 } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
 import Alert from "../../Alert";
@@ -31,11 +30,6 @@ const dayFormatter = new Intl.DateTimeFormat("en", {
   day: "2-digit",
   month: "short",
 });
-
-const toLocalDateInput = (date = new Date()) => {
-  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return localDate.toISOString().slice(0, 10);
-};
 
 const clampPercent = (value) => Math.max(0, Math.min(100, Math.round(value || 0)));
 
@@ -209,7 +203,6 @@ const WorkloadBars = ({ items }) => (
 const ExecutiveDashboard = () => {
   const { user } = useUser();
   const [data, setData] = useState({
-    attendance: [],
     employees: [],
     projects: [],
     tasks: [],
@@ -218,14 +211,11 @@ const ExecutiveDashboard = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const today = useMemo(() => toLocalDateInput(), []);
-
   const loadDashboard = useCallback(async () => {
     setLoading(true);
     setError("");
 
     const requests = {
-      attendance: api.getAttendanceScans(today),
       employees: api.getEmployees(),
       projects: api.getProjects(),
       tasks: api.getTasks(),
@@ -246,7 +236,6 @@ const ExecutiveDashboard = () => {
     const errors = [];
 
     const responseKeys = {
-      attendance: "scans",
       employees: "employees",
       projects: "projects",
       tasks: "tasks",
@@ -266,7 +255,7 @@ const ExecutiveDashboard = () => {
     setData((current) => ({ ...current, ...nextData }));
     setError([...new Set(errors)].join(" "));
     setLoading(false);
-  }, [today, user?.permissions?.canManageUsers]);
+  }, [user?.permissions?.canManageUsers]);
 
   useEffect(() => {
     loadDashboard();
@@ -283,12 +272,6 @@ const ExecutiveDashboard = () => {
     const activeProjects = data.projects.filter((project) => !["archived", "completed"].includes(project.status));
     const projectAtRisk = data.projects.filter((project) => ["due-soon", "overdue"].includes(project.health));
     const completionRate = data.tasks.length ? clampPercent((completedTasks.length / data.tasks.length) * 100) : 0;
-    const attendanceUsers = new Set(
-      data.attendance
-        .filter((scan) => scan.accepted !== false && scan.direction === "in")
-        .map((scan) => scan.userId)
-    );
-    const attendanceRate = activeUsers.length ? clampPercent((attendanceUsers.size / activeUsers.length) * 100) : 0;
     const totalLoggedHours = data.tasks.reduce((total, task) => total + (task.totalLoggedHours || 0), 0);
 
     const monthKeys = Array.from({ length: 7 }, (_, index) => {
@@ -335,8 +318,6 @@ const ExecutiveDashboard = () => {
       activeProjects,
       activeTasks,
       activeUsers,
-      attendanceRate,
-      attendanceUsers,
       completionRate,
       completedTasks,
       healthSegments,
@@ -393,7 +374,7 @@ const ExecutiveDashboard = () => {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-3">
         <StatCard
           accent="bg-emerald-700"
           helper={`${dashboard.projectAtRisk.length} need attention`}
@@ -417,14 +398,6 @@ const ExecutiveDashboard = () => {
           label="Active tasks"
           surface="bg-amber-50/60"
           value={dashboard.activeTasks.length}
-        />
-        <StatCard
-          accent="bg-emerald-600"
-          helper={`${dashboard.attendanceUsers.size} checked in today`}
-          icon={<FiUsers className="h-5 w-5" />}
-          label="Attendance today"
-          surface="bg-emerald-50/60"
-          value={`${dashboard.attendanceRate}%`}
         />
       </div>
 

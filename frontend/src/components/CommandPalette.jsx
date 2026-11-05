@@ -4,7 +4,6 @@ import {
   FiBriefcase,
   FiCalendar,
   FiCheckSquare,
-  FiClock,
   FiCornerDownLeft,
   FiDatabase,
   FiFileText,
@@ -22,7 +21,7 @@ import { useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { useUser } from "../context/UserContext";
 
-/** Simple subsequence match, so "atn" still finds "Attendance". */
+/** Simple subsequence match, so "prj" still finds "Projects". */
 const matches = (haystack, query) => {
   const target = haystack.toLowerCase();
   const term = query.toLowerCase().trim();
@@ -55,7 +54,6 @@ const CommandPalette = ({ customModules = [], onClose, open }) => {
       { group: "Go to", icon: FiBarChart2, label: "Reports", to: "/reports", when: permissions.canViewReports },
       { group: "Go to", icon: FiCheckSquare, label: "Tasks", to: "/tasks", when: true },
       { group: "Go to", icon: FiBriefcase, label: "Projects", to: "/projects", when: true },
-      { group: "Go to", icon: FiClock, label: "Attendance", to: "/attendance", when: true },
       { group: "Go to", icon: FiCalendar, label: "Calendar", to: "/calendar", when: true },
       { group: "Go to", icon: FiUsers, label: "Team members", to: "/users", when: permissions.canViewUsers },
       { group: "Go to", icon: FiFileText, label: "Audit log", to: "/audit", when: permissions.canViewAudit },

@@ -13,9 +13,9 @@ StaffFlow is a company workspace for small teams that need projects, tasks, hour
 - **Task workflow:** Assignees can move work through its lifecycle, mark it complete, and log delivery effort.
 - **Change timelines:** Task and project pages show who changed ownership, scope, schedule, status, or estimates with before/after values.
 - **Notifications:** Assignments and task/project activity appear in-app and can be shown as browser/Windows alerts.
-- **Reports:** Authorized roles can review delivery trends, attendance, workload, and operational risk.
+- **Reports:** Authorized roles can review delivery trends, workload, and operational risk.
 - **Workspace administration:** Super admins can maintain work hours, timezone, departments, and organization identity.
-- **Audit log:** Authorized administrators can review important account, task, project, and attendance changes.
+- **Audit log:** Authorized administrators can review important account, task, project, and workspace changes.
 - **Employee-specific tasks:** Employees only see tasks assigned to their own backend user profile.
 - **Explainable project planning:** Structured requirements become traceable milestones and tasks with dependencies, acceptance criteria, estimates, skills, risks, confidence, and capacity-aware schedules.
 - **Human-controlled recommendations:** Managers see why an assignee was suggested, can override or leave work unassigned, and must explicitly approve a plan before task creation.

@@ -6,7 +6,6 @@ import {
   FiCheckSquare,
   FiChevronsLeft,
   FiChevronsRight,
-  FiClock,
   FiDatabase,
   FiGrid,
   FiLogOut,
@@ -135,12 +134,6 @@ const AppShell = ({ children, hideTitle = false, subtitle = "", title = "Workspa
           label: "Projects",
           section: "Work management",
           to: "/projects",
-        },
-        user && {
-          icon: <FiClock className="h-4 w-4" />,
-          label: "Attendance",
-          section: "People and time",
-          to: "/attendance",
         },
         user && {
           icon: <FiCalendar className="h-4 w-4" />,

@@ -10,8 +10,6 @@ import {
   FiPlus,
   FiSlash,
   FiTrash2,
-  FiUserCheck,
-  FiUsers,
 } from "react-icons/fi";
 import Alert from "./Alert";
 import AppShell from "./AppShell";
@@ -142,7 +140,7 @@ const CalendarPage = () => {
   return (
     <AppShell
       title="Calendar"
-      subtitle="Meetings laid over your working calendar and attendance, so scheduled time can be read against who was actually in."
+      subtitle="Meetings laid over your working calendar, with holidays and non-working days marked."
     >
       <div className="space-y-5">
         <Alert message={error} type="error" />
@@ -260,15 +258,6 @@ const CalendarPage = () => {
                         >
                           {Number(day.date.slice(8))}
                         </span>
-                        {day.presentCount > 0 && (
-                          <span
-                            className="inline-flex items-center gap-0.5 rounded-full bg-teal-50 px-1.5 text-[10px] font-bold text-teal-800"
-                            title={`${day.presentCount} present`}
-                          >
-                            <FiUserCheck className="h-2.5 w-2.5" />
-                            {day.presentCount}
-                          </span>
-                        )}
                       </div>
 
                       {day.isHoliday && (
@@ -306,7 +295,6 @@ const CalendarPage = () => {
                 <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded bg-emerald-100" />Meeting</span>
                 <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded bg-slate-200" />Non-working day</span>
                 <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded bg-violet-200" />Holiday</span>
-                <span className="flex items-center gap-1.5"><FiUserCheck className="h-3 w-3 text-teal-700" />Checked in</span>
               </div>
             </section>
 
@@ -318,12 +306,6 @@ const CalendarPage = () => {
                 </h2>
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
                   <span>{selectedDay?.meetingCount || 0} meetings</span>
-                  {selectedDay?.presentCount > 0 && (
-                    <span className="inline-flex items-center gap-1 font-semibold text-teal-700">
-                      <FiUsers className="h-3 w-3" />
-                      {selectedDay.presentCount} checked in
-                    </span>
-                  )}
                   {selectedDay && !selectedDay.isWorkingDay && <span className="font-semibold text-slate-400">Non-working day</span>}
                   {selectedDay?.isHoliday && <span className="font-semibold text-violet-700">Holiday</span>}
                 </p>

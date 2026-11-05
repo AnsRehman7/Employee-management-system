@@ -76,7 +76,7 @@ const Signup = () => {
       features={[
         "Super admin, admin, manager, HR, and custom roles",
         "Employees only see work connected to their account",
-        "Projects, attendance, and progress in one workspace",
+        "Projects, tasks, and progress in one workspace",
       ]}
       featuresTitle="Role control"
       footer={

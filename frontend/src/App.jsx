@@ -11,7 +11,6 @@ import NotFoundPage from "./components/NotFoundPage";
 import { useUser } from "./context/UserContext";
 
 const AdminDashboard = lazy(() => import("./components/dashboard/AdminDashboard/AdminDashboard"));
-const AttendancePortal = lazy(() => import("./components/dashboard/AttendancePortal"));
 const AuditLogPage = lazy(() => import("./components/AuditLogPage"));
 const CustomizationPage = lazy(() => import("./components/CustomizationPage"));
 const CustomModuleRecordPage = lazy(() => import("./components/CustomModuleRecordPage"));
@@ -36,7 +35,6 @@ const WorkspaceSettingsPage = lazy(() => import("./components/WorkspaceSettingsP
 const workRoles = ["super_admin", "admin", "manager", "hr"];
 const authenticatedRoles = [...workRoles, "accounts", "employee"];
 const projectRoles = authenticatedRoles;
-const attendanceRoles = authenticatedRoles;
 const dashboardForUser = (user) => {
   if (user?.permissions?.canViewDashboard) return "/admin";
   if (user?.role === "employee") return "/employee";
@@ -180,14 +178,6 @@ function App() {
           element={
             <RequireAuth allowedRoles={projectRoles}>
               <ProjectsIndexPage />
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/attendance"
-          element={
-            <RequireAuth allowedRoles={attendanceRoles}>
-              <AttendancePortal />
             </RequireAuth>
           }
         />

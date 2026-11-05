@@ -20,7 +20,7 @@ import Pagination from "./Pagination";
 import { usePagination } from "../hooks/usePagination";
 import { api, formatApiError } from "../context/api";
 
-const ENTITY_OPTIONS = ["", "workspace", "user", "project", "task", "attendance"];
+const ENTITY_OPTIONS = ["", "workspace", "user", "project", "task"];
 const ACTION_OPTIONS = ["", "created", "updated", "completed", "status_changed", "permissions_changed", "time_logged", "recorded", "rejected", "archived", "suspended", "deleted"];
 const dateTimeFormatter = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" });
 
@@ -88,7 +88,7 @@ const AuditLogPage = () => {
   };
 
   return (
-    <AppShell title="Audit log" subtitle="Review important workspace, access, project, task, and attendance changes.">
+    <AppShell title="Audit log" subtitle="Review important workspace, access, project, and task changes.">
       <div className="space-y-6">
         <div className="grid gap-4 sm:grid-cols-3">
           <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"><p className="text-xs font-bold uppercase text-slate-400">Visible events</p><p className="mt-2 text-2xl font-bold text-slate-950">{entries.length}</p></section>

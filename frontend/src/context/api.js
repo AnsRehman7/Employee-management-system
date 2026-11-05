@@ -101,9 +101,6 @@ export const api = {
   assistantExecute: (planToken) => request("/assistant/execute", { body: { planToken }, method: "POST" }),
   assistantInterpret: (message, history = []) =>
     request("/assistant/interpret", { body: { history, message }, method: "POST" }),
-  createAttendanceChallenge: () => request("/attendance/challenge", { method: "POST" }),
-  createAttendanceCorrection: (payload) => request("/attendance/corrections", { body: payload, method: "POST" }),
-  createAttendanceScan: (payload) => request("/attendance/scans", { body: payload, method: "POST" }),
   createCustomField: (moduleId, payload) =>
     request(`/customization/modules/${moduleId}/fields`, { body: payload, method: "POST" }),
   createCustomModule: (payload) => request("/customization/modules", { body: payload, method: "POST" }),
@@ -119,7 +116,6 @@ export const api = {
     request(`/tasks/${taskId}/comments`, { body: payload, method: "POST" }),
   createTimeLog: (taskId, payload) => request(`/tasks/${taskId}/time-logs`, { body: payload, method: "POST" }),
   createUser: (payload) => request("/users", { body: payload, method: "POST" }),
-  createWorkspaceOffice: (payload) => request("/workspace/offices", { body: payload, method: "POST" }),
   deleteProject: (projectId) => request(`/projects/${projectId}`, { method: "DELETE" }),
   deleteCustomField: (moduleId, fieldId) =>
     request(`/customization/modules/${moduleId}/fields/${fieldId}`, { method: "DELETE" }),
@@ -128,13 +124,8 @@ export const api = {
   deleteTask: (taskId) => request(`/tasks/${taskId}`, { method: "DELETE" }),
   deleteUser: (userId) => request(`/users/${userId}`, { method: "DELETE" }),
   purgeUser: (userId) => request(`/users/${userId}/purge`, { method: "DELETE" }),
-  deleteWorkspaceOffice: (officeId) => request(`/workspace/offices/${officeId}`, { method: "DELETE" }),
   evaluateProjectPlan: (projectId, planId, payload = {}) =>
     request(`/projects/${projectId}/plans/${planId}/evaluate`, { body: payload, method: "POST" }),
-  getAttendanceScans: (filters = {}) =>
-    request(withQuery("/attendance/scans", typeof filters === "string" ? { date: filters } : filters)),
-  getAttendanceSummary: (filters = {}) => request(withQuery("/attendance/summary", filters)),
-  getAttendanceCorrections: (filters = {}) => request(withQuery("/attendance/corrections", filters)),
   getCurrentUser: () => request("/auth/me"),
   requestSignInCode: (email) => request("/auth/otp/request", { body: { email }, method: "POST" }),
   verifySignInCode: (payload) => request("/auth/otp/verify", { body: payload, method: "POST" }),
@@ -179,8 +170,6 @@ export const api = {
   registerPushSubscription: (payload) => request("/notifications/subscriptions", { body: payload, method: "POST" }),
   rejectProjectPlan: (projectId, planId, payload = {}) =>
     request(`/projects/${projectId}/plans/${planId}/reject`, { body: payload, method: "POST" }),
-  reviewAttendanceCorrection: (correctionId, payload) =>
-    request(`/attendance/corrections/${correctionId}`, { body: payload, method: "PATCH" }),
   setTaskWatching: (taskId, watching) =>
     request(`/tasks/${taskId}/watching`, { body: { watching }, method: "PATCH" }),
   updateCurrentProfile: (payload) => request("/auth/me", { body: payload, method: "PATCH" }),
@@ -199,8 +188,6 @@ export const api = {
   updateUserPermissions: (userId, payload) =>
     request(`/users/${userId}/permissions`, { body: payload, method: "PATCH" }),
   updateWorkspaceSettings: (payload) => request("/workspace/settings", { body: payload, method: "PATCH" }),
-  updateWorkspaceOffice: (officeId, payload) =>
-    request(`/workspace/offices/${officeId}`, { body: payload, method: "PATCH" }),
   unregisterPushSubscription: (token) =>
     request("/notifications/subscriptions", { body: { token }, method: "DELETE" }),
 };

@@ -3,7 +3,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const DEFAULT_FEATURES = [
   "Assign work and track delivery in one place",
-  "Verified attendance with office geofencing",
+  "AI-assisted project planning",
   "Role-based access across every module",
 ];
 
