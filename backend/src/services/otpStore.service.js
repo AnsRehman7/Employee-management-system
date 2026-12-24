@@ -173,15 +173,32 @@ const prismaStore = {
   },
 };
 
-const store = redisEnabled ? redisStore : prismaStore;
+// Vercel may still have Redis environment variables after an Upstash database or
+// token expires. Treat a runtime Redis error like missing configuration and keep
+// OTP sign-in available through the durable PostgreSQL store.
+let redisAvailable = redisEnabled;
+
+const run = async (method, ...args) => {
+  if (!redisAvailable) return prismaStore[method](...args);
+
+  try {
+    return await redisStore[method](...args);
+  } catch (error) {
+    redisAvailable = false;
+    console.error("[otp] Upstash Redis failed; falling back to PostgreSQL for this runtime.", error);
+    return prismaStore[method](...args);
+  }
+};
 
 module.exports = {
-  backend: redisEnabled ? "redis" : "postgres",
-  claimCode: (email) => store.claimCode(email),
-  claimRequestSlot: (email, options) => store.claimRequestSlot(email, options),
-  invalidate: (email) => store.invalidate(email),
+  get backend() {
+    return redisAvailable ? "redis" : "postgres";
+  },
+  claimCode: (email) => run("claimCode", email),
+  claimRequestSlot: (email, options) => run("claimRequestSlot", email, options),
+  invalidate: (email) => run("invalidate", email),
   isRedisEnabled: redisEnabled,
-  readCodeHash: (email) => store.readCodeHash(email),
-  recordAttempt: (email) => store.recordAttempt(email),
-  saveCode: (email, options) => store.saveCode(email, options),
+  readCodeHash: (email) => run("readCodeHash", email),
+  recordAttempt: (email) => run("recordAttempt", email),
+  saveCode: (email, options) => run("saveCode", email, options),
 };
