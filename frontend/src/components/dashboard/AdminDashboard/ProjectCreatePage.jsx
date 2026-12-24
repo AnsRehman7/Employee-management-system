@@ -105,14 +105,12 @@ const ProjectCreatePage = () => {
           .filter(Boolean),
       };
       const { project } = await api.createProject(payload);
-      const notice = formData.generateTasksWithAi
-        ? project.planningPlan
-          ? `Project created with draft plan v${project.planningPlan.version}. Open Planning studio to review and approve it — tasks are created, and their weights predicted, on approval.`
-          : project.planningWarning || "Project created. Generate its draft from Planning studio."
-        : "Project created successfully.";
-      // Always land on the project itself so the brief, dates, and progress are visible
-      // first. The draft plan still needs approving, which the notice says and the
-      // Planning studio button on that page links to.
+      const notice = !formData.generateTasksWithAi
+        ? "Project created successfully."
+        : project.planningWarning ||
+          `Project created with ${project.planningPlan.tasks.length} AI-planned tasks, each weighted by its predicted share of the project. Assign them from the task list or Planning studio.`;
+      // Always land on the project itself so the brief, dates, progress, and the newly
+      // created tasks are visible first.
       navigate(`/projects/${project.id}`, { replace: true, state: { notice } });
     } catch (requestError) {
       setError(formatApiError(requestError));
@@ -128,7 +126,7 @@ const ProjectCreatePage = () => {
           <Link className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 transition hover:text-emerald-800" to="/projects"><FiArrowLeft className="h-4 w-4" />Back to projects</Link>
           <div className="flex gap-2">
             <Link className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 transition hover:bg-slate-50" to="/projects">Cancel</Link>
-            <button className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm shadow-emerald-200 transition hover:bg-emerald-800 disabled:bg-slate-300" disabled={saving} type="submit"><FiFolderPlus className="h-4 w-4" />{saving ? (formData.generateTasksWithAi ? "Building draft plan..." : "Creating...") : "Create project"}</button>
+            <button className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm shadow-emerald-200 transition hover:bg-emerald-800 disabled:bg-slate-300" disabled={saving} type="submit"><FiFolderPlus className="h-4 w-4" />{saving ? (formData.generateTasksWithAi ? "Planning tasks..." : "Creating...") : "Create project"}</button>
           </div>
         </div>
 
@@ -186,10 +184,10 @@ const ProjectCreatePage = () => {
 
               {fieldVisible("description") && fieldVisible("dueDate") && <label className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition ${formData.generateTasksWithAi ? "border-emerald-300 bg-emerald-50 ring-2 ring-emerald-100" : "border-slate-200 bg-slate-50 hover:border-emerald-200"}`}>
                 <input checked={formData.generateTasksWithAi} className="mt-1 h-4 w-4 shrink-0 accent-emerald-700" name="generateTasksWithAi" onChange={handleChange} type="checkbox" />
-                <span className="min-w-0"><span className="flex items-center gap-2 text-sm font-bold text-slate-900"><FiCpu className="h-4 w-4 text-emerald-700" />Generate a reviewable delivery plan</span><span className="mt-1 block text-xs leading-5 text-slate-500">Builds traceable tasks, dependencies, milestones, risks, and capacity-aware recommendations. Tasks are created only after management approval.</span></span>
+                <span className="min-w-0"><span className="flex items-center gap-2 text-sm font-bold text-slate-900"><FiCpu className="h-4 w-4 text-emerald-700" />Generate tasks with AI</span><span className="mt-1 block text-xs leading-5 text-slate-500">AI breaks the project into tasks with dependencies and milestones, and the effort model predicts how much each task contributes to the project. Tasks are created with the project, unassigned.</span></span>
               </label>}
 
-              <button className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm shadow-emerald-200 transition hover:bg-emerald-800 disabled:bg-slate-300" disabled={saving} type="submit"><FiFolderPlus className="h-4 w-4" />{saving ? (formData.generateTasksWithAi ? "Building draft plan..." : "Creating project...") : "Create project"}</button>
+              <button className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm shadow-emerald-200 transition hover:bg-emerald-800 disabled:bg-slate-300" disabled={saving} type="submit"><FiFolderPlus className="h-4 w-4" />{saving ? (formData.generateTasksWithAi ? "Planning tasks..." : "Creating project...") : "Create project"}</button>
             </div>
           </section>
         </div>
